@@ -1,0 +1,20 @@
+# Пример файла для переопределения настроек docker-compose.yml
+# Скопируйте этот файл в docker-compose.override.yml и настройте под свои нужды
+
+version: '3.8'
+
+services:
+  db:
+    environment:
+      POSTGRES_USER: your_user
+      POSTGRES_PASSWORD: your_password
+      POSTGRES_DB: your_database
+    ports:
+      - "5432:5432"
+
+  app:
+    environment:
+      DATABASE_URL: postgresql+asyncpg://your_user:your_password@db:5432/your_database
+    ports:
+      - "8000:8000"
+
